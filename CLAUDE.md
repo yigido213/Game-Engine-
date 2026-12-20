@@ -63,13 +63,15 @@ Claude oturumları birbirinin konuşmasını göremez. Bu yüzden tüm koordinas
 
 ## 5. Kod Standartları
 
-> Teknoloji yığını belirlendiğinde bu bölüm doldurulacak. Şimdilik genel kurallar:
-
-- **Dil / Build sistemi:** _(belirlenecek: ör. C++20 + CMake, Rust + Cargo)_
-- **Hedef platformlar:** _(belirlenecek: ör. Windows, Linux)_
-- **Grafik API:** _(belirlenecek: ör. Vulkan, OpenGL, DX12)_
-- Tutarlı isimlendirme: tip isimleri `PascalCase`, fonksiyon/değişkenler projenin seçtiği tek bir stile uyar.
-- Bir formatter + linter seç ve repoya config dosyasını ekle (`.clang-format`, `rustfmt.toml` vb.); herkes aynı formatı kullanır.
+- **Dil / Build sistemi:** C++20 + CMake (>= 3.24), Ninja önerilir. Derleyici: GCC 13+, Clang 16+, MSVC 2022.
+- **Hedef platformlar:** Windows ve Linux.
+- **Grafik API:** Vulkan. Pencere/girdi: GLFW. Renderer dışında hiçbir modül Vulkan'a doğrudan bağımlı olmamalı.
+- **Derleme:** `cmake -S . -B build -G Ninja && cmake --build build && ctest --test-dir build --output-on-failure`
+- **İsimlendirme:** namespace `ge`; tipler `PascalCase`; fonksiyonlar ve değişkenler `camelCase`; üye değişkenler `m_` öneki; global (dosya-içi) değişkenler `g_`; sabitler `kPascalCase`; enum'lar `enum class`.
+- **Dosya düzeni:** public header'lar `engine/<modül>/include/ge/<modül>/`, kaynak dosyalar `engine/<modül>/src/`. Header'larda `#pragma once`.
+- **Modül kuralları:** her modül kendi CMake hedefidir (`ge_<modül>`, alias `ge::<modül>`); yeni hedefte `ge_set_warnings(<hedef>)` çağır. Bağımlılık yönü: `core` ← `platform` ← `renderer` ← üst katmanlar; döngüsel bağımlılık yasak.
+- **C++ pratikleri:** RAII, `std::unique_ptr` (ham `new/delete` yok), `[[nodiscard]]`, `const` doğruluğu, istisnalar yalnızca başlatma hatalarında; sıcak yollarda istisna ve RTTI yok.
+- **Format:** `.clang-format` (repo kökünde) kullanılır; commit öncesi formatla. Uyarılar ciddiye alınır, CI `-Werror` ile derler.
 - Her public fonksiyon / sınıf için kısa dokümantasyon yorumu yaz.
 - Performans-kritik yollarda (render döngüsü, ECS sorguları) gereksiz allocation, kopya ve kilit kullanma; ölçmeden optimize etme.
 - Platforma özgü kod `platform/` altında soyutlanmış olmalı.
@@ -92,16 +94,24 @@ Game-Engine-/
 │   ├── HANDOFF.md
 │   ├── DECISIONS.md
 │   └── architecture/
+├── CMakeLists.txt
+├── cmake/                  (CompilerWarnings, Dependencies)
+├── .clang-format / .gitignore / .gitattributes
+├── .github/workflows/ci.yml
+├── docs/
+│   ├── HANDOFF.md
+│   ├── DECISIONS.md
+│   └── architecture/
 ├── engine/
-│   ├── core/
-│   ├── platform/
-│   ├── renderer/
-│   ├── ecs/
-│   ├── physics/
-│   └── audio/
-├── editor/
-├── samples/
-├── tests/
+│   ├── core/               (var: Types, Log, Time)
+│   ├── platform/           (var: Window / GLFW)
+│   ├── renderer/           (sırada: Vulkan)
+│   ├── ecs/                (planlı)
+│   ├── physics/            (planlı)
+│   └── audio/              (planlı)
+├── editor/                 (planlı)
+├── samples/sandbox/        (var: pencere + ana döngü)
+├── tests/                  (var: mini test altyapısı)
 ├── third_party/
 └── tools/
 ```

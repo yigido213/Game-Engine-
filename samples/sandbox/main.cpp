@@ -1,12 +1,16 @@
 #include "ge/core/Log.h"
 #include "ge/core/Time.h"
+#include "ge/core/Version.h"
 #include "ge/platform/Window.h"
 
 #include <exception>
+#include <format>
 
 int main() {
     try {
-        ge::Window window({.title = "Game Engine - Sandbox", .width = 1280, .height = 720});
+        ge::log::info("Game Engine v{}", ge::kEngineVersion);
+        ge::Window window(
+            {.title = std::format("Game Engine v{} - Sandbox", ge::kEngineVersion), .width = 1280, .height = 720});
 
         ge::Timer timer;
         ge::f64   fpsAccum  = 0.0;

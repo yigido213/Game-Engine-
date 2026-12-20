@@ -3,6 +3,7 @@
 #include "ge/core/Log.h"
 #include "ge/core/Time.h"
 #include "ge/core/Types.h"
+#include "ge/core/Version.h"
 
 #include <thread>
 
@@ -29,4 +30,8 @@ GE_TEST(timer_measures_time) {
     const double dt = t.tick();
     GE_CHECK(dt >= 0.015);
     GE_CHECK(t.elapsedSeconds() < dt);
+}
+
+GE_TEST(engine_version_is_set) {
+    GE_CHECK(!ge::kEngineVersion.empty());
 }

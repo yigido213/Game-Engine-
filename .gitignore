@@ -29,3 +29,6 @@ Thumbs.db
 # Gizli bilgiler
 .env
 *.key
+
+# Launcher ayarlari
+.launcher.json

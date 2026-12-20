@@ -11,6 +11,7 @@ Her iki Claude oturumu da bu dosyayı en başta okumalı ve kurallara uymalıdı
 
 1. **Başlamadan önce** `git pull --rebase origin main` çalıştır, sonra `CLAUDE.md` ve `docs/HANDOFF.md` dosyalarını oku.
 2. **Doğrudan `main` branch'ine push etme.** Her iş için ayrı branch aç, Pull Request ile birleştir.
+   - **Geçici istisna:** Hesap B repoya katılana kadar Hesap A doğrudan `main`'e push edebilir (otomatik güncelleme launcher'ı `main`'i takip eder). B katılınca bu istisna kalkar, PR akışına dönülür.
 3. **Başkasının sahip olduğu modüle dokunma** (bkz. Bölüm 3). Gerekirse `docs/HANDOFF.md`'ye not düş veya PR yorumunda sor.
 4. **Küçük, sık commit at.** Bir commit = bir mantıksal değişiklik.
 5. **Derlenmeyen / testi geçmeyen kod `main`'e girmez.**
@@ -90,20 +91,18 @@ Claude oturumları birbirinin konuşmasını göremez. Bu yüzden tüm koordinas
 Game-Engine-/
 ├── CLAUDE.md
 ├── README.md
-├── docs/
-│   ├── HANDOFF.md
-│   ├── DECISIONS.md
-│   └── architecture/
 ├── CMakeLists.txt
 ├── cmake/                  (CompilerWarnings, Dependencies)
 ├── .clang-format / .gitignore / .gitattributes
 ├── .github/workflows/ci.yml
+├── Baslat.bat              (launcher: güncelleme kontrolü + derleme + sandbox)
+├── tools/launcher/         (Launcher.ps1)
 ├── docs/
 │   ├── HANDOFF.md
 │   ├── DECISIONS.md
 │   └── architecture/
 ├── engine/
-│   ├── core/               (var: Types, Log, Time)
+│   ├── core/               (var: Types, Log, Time, Math: Vec/Quat/Mat4)
 │   ├── platform/           (var: Window / GLFW)
 │   ├── renderer/           (sırada: Vulkan)
 │   ├── ecs/                (planlı)

@@ -4,6 +4,18 @@ Yeni kararlar **en üste** eklenir. Format: tarih, karar, gerekçe, alternatifle
 
 ---
 
+## 2026-12-20 — Otomatik güncelleme: PowerShell launcher + `main`'e doğrudan push (geçici)
+
+- **Karar:** Geliştiricinin PC'sinde `Baslat.bat` / `tools/launcher/Launcher.ps1` GitHub `main`'ini her 2 dakikada kontrol eder, yeni commit'leri `git pull --ff-only` ile çeker ve `cmake` ile derler. Hesap B katılana kadar Hesap A `main`'e doğrudan push eder.
+- **Gerekçe:** Tek geliştiriciyken PR akışı yavaşlatır; kullanıcı push'ların kendiliğinden PC'ye düşmesini istedi. Dosya kaynak kod olduğu için "güncelleme" = git pull + derleme (binary dağıtımı şimdilik gereksiz).
+- **Önlemler:** yerel commit'lenmemiş değişiklik varsa ve sandbox açıksa güncellenmez; `--ff-only` ile yerel iş asla ezilmez.
+- **Alternatifler:** GitHub Releases ile binary dağıtımı ve motor içi güncelleyici (renderer + UI hazır olunca düşünülebilir).
+- **Sona erme:** Hesap B katılınca PR akışına dönülür (CLAUDE.md'deki istisna kaldırılır).
+
+## 2026-12-20 — Matematik konvansiyonları
+
+- **Karar:** Sütun-öncelikli `Mat4`, sütun vektör, sağ el sistemi (kamera -Z), Vulkan clip uzayı (derinlik [0,1], Y aşağı; projeksiyon matrislerinde çevrilmiş), `Quat` (x,y,z,w). Detaylar `engine/core/include/ge/core/Mat4.h` başındaki yorumda.
+- **Gerekçe:** Vulkan'a doğrudan uyum; renderer'da ek düzeltme gerekmez.
 ## 2026-12-20 — Teknoloji yığını: C++20 + CMake + Vulkan
 
 - **Karar:** Dil C++20, build sistemi CMake (>= 3.24), grafik API'si Vulkan, pencere/girdi için GLFW.

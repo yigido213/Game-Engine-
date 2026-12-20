@@ -4,6 +4,33 @@ Yeni girdiler **en üste** eklenir. Her oturum sonunda güncelleyin.
 
 ---
 
+## 2026-12-20 (ikinci oturum) — Hesap A
+
+**Yapılan:**
+- `engine/core` matematik kütüphanesi: `ge/core/Vec.h` (Vec2/3/4), `Quat.h`, `Mat4.h`, tek include: `ge/core/Math.h`. 14 yeni birim testi (toplam 17), `-Werror` ile uyarısız, hepsi geçiyor.
+- Launcher: `Baslat.bat` -> `tools/launcher/Launcher.ps1` (PowerShell WinForms). Sol üstte "Güncellemeleri Kontrol Et", otomatik `git pull --ff-only` + `cmake` derleme, sandbox başlatma.
+- CI: Linux'ta GLFW Wayland'siz (X11) derlenir (ek paket gerekmesin diye).
+- `CLAUDE.md`: B katılana kadar A'nın doğrudan `main`'e push edebilmesi için geçici istisna eklendi.
+
+**Matematik konvansiyonları (renderer ve ECS için önemli):**
+- `Mat4` sütun-öncelikli: eleman(satır r, sütun c) = `m[c*4+r]`. Sütun vektör: `v' = M * v`. `A * B` önce B'yi, sonra A'yı uygular.
+- Sağ el sistemi, kamera -Z'ye bakar, +Y yukarı.
+- `perspective()` / `orthographic()` Vulkan clip uzayı için: derinlik [0,1], **Y zaten çevrilmiş** (ayrıca `proj[1][1] *= -1` yapma).
+- `Quat` (x,y,z,w); `a * b` önce b, sonra a rotasyonu.
+
+**Doğrulama durumu:**
+- Matematik + testler Linux'ta (GCC 13, `-Werror`) derlendi ve çalıştırıldı: 17/17 geçti.
+- `Launcher.ps1` **henüz Windows'ta çalıştırılarak denenmedi** (geliştirme ortamında PowerShell yok); yalnızca kod incelemesi yapıldı. İlk çalıştırmada hata çıkarsa buraya yazın.
+- `Window.cpp` / sandbox: kullanıcı Windows'ta derleyip çalıştırdı, çalışıyor (FPS logu görüldü).
+
+**Sıradakiler:**
+- `engine/renderer`: Vulkan instance / device / swapchain (Vulkan SDK gerekir; geliştirme ortamında yok, kullanıcının makinesinde doğrulanacak).
+- Bellek allocator'ları (arena, pool).
+- ECS (Hesap B).
+
+**Bilinen hatalar:** yok.
+
+---
 ## 2026-12-20 — Hesap A (yigido213 / Claude A)
 
 **Yapılan:**

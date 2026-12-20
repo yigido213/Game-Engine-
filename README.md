@@ -11,6 +11,18 @@ C++20 + CMake + Vulkan ile geliştirilen gelişmiş oyun motoru.
 - Vulkan SDK (renderer modülü için; şimdilik opsiyonel)
 - Linux için pencere paketleri: `sudo apt install xorg-dev libwayland-dev libxkbcommon-dev`
 
+## Launcher (otomatik güncelleme) — Windows
+
+`Baslat.bat` dosyasına çift tıkla. Açılan pencerede **sol üstte**:
+
+- **Güncellemeleri Kontrol Et** (F5): GitHub'daki `main` ile karşılaştırır, yeni commit'leri listeler.
+- **Güncelle ve Derle**: yeni commit'leri çeker (`git pull --ff-only`) ve `cmake` ile derler.
+- **Sandbox'ı Çalıştır**: derlenmiş sandbox'ı açar.
+- **Otomatik Güncelleme** (işaretli): her 2 dakikada kendiliğinden kontrol eder; yeni commit varsa çekip derler.
+
+Güvenlik: commit'lenmemiş yerel değişikliğin varsa veya sandbox açıksa güncelleme yapılmaz (log'da yazar).
+Ayarlar `.launcher.json` dosyasında tutulur (git'e girmez).
+
 ## Derleme
 
 ```bash
@@ -35,7 +47,7 @@ ctest --test-dir build -C Debug --output-on-failure
 
 | Klasör | İçerik |
 |--------|--------|
-| `engine/core` | Tipler, log, zamanlayıcı (ileride bellek, matematik) |
+| `engine/core` | Tipler, log, zamanlayıcı, matematik (Vec2/3/4, Quat, Mat4); ileride bellek |
 | `engine/platform` | Pencere, girdi (GLFW) |
 | `engine/renderer` | Vulkan renderer (henüz yok) |
 | `samples/sandbox` | Motoru deneme uygulaması |
@@ -44,4 +56,5 @@ ctest --test-dir build -C Debug --output-on-failure
 
 ## Durum
 
-Aşama 0: iskelet, pencere + ana döngü, log, zamanlayıcı, test altyapısı.
+Aşama 0: iskelet, pencere + ana döngü, log, zamanlayıcı, matematik kütüphanesi, test altyapısı, launcher.
+Sıradaki: Vulkan renderer (Vulkan SDK gerekir).

@@ -20,7 +20,11 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y xorg-dev libwayland-dev libxkbcommon-dev ninja-build
 
       - name: Configure
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGE_WARNINGS_AS_ERRORS=ON
+        shell: bash
+        run: |
+          EXTRA=""
+          if [ "$RUNNER_OS" = "Linux" ]; then EXTRA="-DGLFW_BUILD_WAYLAND=OFF"; fi
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGE_WARNINGS_AS_ERRORS=ON $EXTRA
 
       - name: Build
         run: cmake --build build --config Release

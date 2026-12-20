@@ -47,8 +47,9 @@ ctest --test-dir build -C Debug --output-on-failure
 
 | Klasör | İçerik |
 |--------|--------|
-| `engine/core` | Tipler, log, zamanlayıcı, matematik (Vec2/3/4, Quat, Mat4); ileride bellek |
-| `engine/platform` | Pencere, girdi (GLFW) |
+| `engine/core` | Tipler, log, assert, zamanlayıcı, hash, matematik (Vec2/3/4, Quat, Mat4), bellek (LinearAllocator, ObjectPool), olaylar (Signal) |
+| `engine/input` | Klavye/fare durumu (GLFW'den bağımsız, test edilebilir) |
+| `engine/platform` | Pencere (GLFW), olayları `engine/input`'a besler |
 | `engine/renderer` | Vulkan renderer (henüz yok) |
 | `samples/sandbox` | Motoru deneme uygulaması |
 | `tests` | Birim testleri |
@@ -56,5 +57,5 @@ ctest --test-dir build -C Debug --output-on-failure
 
 ## Durum
 
-Aşama 0: iskelet, pencere + ana döngü, log, zamanlayıcı, matematik kütüphanesi, test altyapısı, launcher.
+Aşama 0: iskelet, pencere + ana döngü, log, assert, zamanlayıcı, matematik, bellek ayırıcılar, olaylar, input, test altyapısı (28 test), launcher.
 Sıradaki: Vulkan renderer (Vulkan SDK gerekir).

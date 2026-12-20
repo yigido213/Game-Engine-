@@ -22,6 +22,7 @@ $script:Settings     = @{ autoUpdate = $true; checkMinutes = 2 }
 $script:Busy         = $false
 $script:Sandbox      = $null
 $script:LastNotified = ''
+$script:WaitNoted    = $false
 
 # ---------------------------------------------------------------- ayarlar
 if (Test-Path $script:SettingsPath) {
@@ -220,10 +221,14 @@ function Check-Updates([bool]$Quiet) {
 
 function Do-Update {
     if ($script:Sandbox -and -not $script:Sandbox.HasExited) {
-        Write-Log 'Sandbox açık. Güncellemek/derlemek için önce kapat (exe kilitli kalır).'
+        if (-not $script:WaitNoted) {
+            Write-Log 'Sandbox açık. Güncellemek/derlemek için önce kapat (exe kilitli kalır).'
+            $script:WaitNoted = $true
+        }
         Set-Status 'Sandbox açık, güncelleme bekliyor'
         return
     }
+    $script:WaitNoted = $false
     $behind = Check-Updates $false
     if ($behind -lt 0) { return }
     if ($behind -gt 0) {
@@ -271,7 +276,8 @@ $timer.Add_Tick({
     Invoke-Exclusive {
         $behind = Check-Updates $true
         if (($behind -gt 0) -and $script:Settings.autoUpdate) {
-            Write-Log 'Otomatik güncelleme başlıyor...'
+            $sandboxOpen = $script:Sandbox -and -not $script:Sandbox.HasExited
+            if (-not $sandboxOpen) { Write-Log 'Otomatik güncelleme başlıyor...' }
             Do-Update
         }
     }

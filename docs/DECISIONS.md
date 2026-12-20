@@ -4,6 +4,12 @@ Yeni kararlar **en üste** eklenir. Format: tarih, karar, gerekçe, alternatifle
 
 ---
 
+## 2026-12-21 — Input ayrı modül (`engine/input`), GLFW'den bağımsız
+
+- **Karar:** Klavye/fare durumu `ge::Input` sınıfında tutulur; GLFW'ye bağımlı olan yalnızca `platform/Window.cpp` (callback'ler `Input::on*` fonksiyonlarını çağırır). Tuş enum değerleri GLFW ile aynıdır.
+- **Gerekçe:** Girdi mantığı pencere/GPU olmadan birim test edilebilir; ileride başka platform katmanı (SDL, test için sahte girdi) eklemek kolay.
+- **Bedeli:** Tuş kodları GLFW'ye sabitlenmiş. Başka bir pencere kütüphanesine geçilirse platform katmanında çeviri tablosu gerekir.
+
 ## 2026-12-20 — Otomatik güncelleme: PowerShell launcher + `main`'e doğrudan push (geçici)
 
 - **Karar:** Geliştiricinin PC'sinde `Baslat.bat` / `tools/launcher/Launcher.ps1` GitHub `main`'ini her 2 dakikada kontrol eder, yeni commit'leri `git pull --ff-only` ile çeker ve `cmake` ile derler. Hesap B katılana kadar Hesap A `main`'e doğrudan push eder.

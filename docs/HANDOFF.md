@@ -4,6 +4,32 @@ Yeni girdiler **en üste** eklenir. Her oturum sonunda güncelleyin.
 
 ---
 
+## 2026-12-21 (üçüncü oturum) — Hesap A
+
+**Yapılan (sürüm 0.2.0):**
+- `engine/core`: `Assert.h` (`GE_ASSERT`, yalnızca Debug), `Hash.h` (FNV-1a, constexpr), `Memory.h` (`LinearAllocator` arena, `ObjectPool<T>`), `Event.h` (`Signal<Args...>`), `Types.h`'e `usize`.
+- Yeni modül `engine/input`: `Input` sınıfı (basili / bu karede basıldı / bu karede bırakıldı, fare konumu, fare farkı, kaydırma). GLFW'ye bağımlı DEĞİL; tuş kodları GLFW ile aynı sayısal değerlerde.
+- `Window`: `input()` ve `requestClose()` eklendi, GLFW callback'leri `Input`'u besliyor. `pollEvents()` önce `input.beginFrame()` çağırır.
+- Sandbox: ESC kapatır, sol tık konumu loglar, Boşluk tuşu loglar.
+- Launcher: sandbox açıkken aynı "bekleniyor" mesajı artık tekrar tekrar yazılmıyor.
+- Testler 17 -> 28.
+
+**Doğrulama:** GCC `-Werror` (Debug + Release), Clang `-Werror`, ASan + UBSan: 28/28 geçti. `Window.cpp` + sandbox GLFW başlıklarıyla yalnızca sözdizimi olarak derlendi; **Windows'ta çalıştırılıp denenmedi** (ESC / tıklama / tuş logları kullanıcı tarafından doğrulanmalı).
+
+**Diğer taraf (Hesap B) için notlar:**
+- `ObjectPool` ve `LinearAllocator` thread-safe değil. ECS için `ObjectPool` yerine bileşen depolamasında kendi yapınızı da kurabilirsiniz; karar sizin.
+- `LinearAllocator::create<T>` yalnızca trivially destructible tipleri kabul eder.
+- `Signal::emit` çağrısı sırasında dinleyici kendini `disconnect` edebilir (liste kopyalanır).
+- `GE_ASSERT` Release'de ifadeyi değerlendirmez; yan etkili kod koymayın.
+
+**Sıradakiler:**
+- `engine/renderer`: Vulkan (kullanıcının makinesinde Vulkan SDK kurulumu gerekir).
+- ECS (Hesap B, `engine/ecs`).
+- Dosya sistemi / kaynak yönetimi, iş parçacığı havuzu.
+
+**Bilinen hatalar:** yok.
+
+---
 ## 2026-12-20 (ikinci oturum) — Hesap A
 
 **Yapılan:**

@@ -70,7 +70,7 @@ Claude oturumları birbirinin konuşmasını göremez. Bu yüzden tüm koordinas
 - **Derleme:** `cmake -S . -B build -G Ninja && cmake --build build && ctest --test-dir build --output-on-failure`
 - **İsimlendirme:** namespace `ge`; tipler `PascalCase`; fonksiyonlar ve değişkenler `camelCase`; üye değişkenler `m_` öneki; global (dosya-içi) değişkenler `g_`; sabitler `kPascalCase`; enum'lar `enum class`.
 - **Dosya düzeni:** public header'lar `engine/<modül>/include/ge/<modül>/`, kaynak dosyalar `engine/<modül>/src/`. Header'larda `#pragma once`.
-- **Modül kuralları:** her modül kendi CMake hedefidir (`ge_<modül>`, alias `ge::<modül>`); yeni hedefte `ge_set_warnings(<hedef>)` çağır. Bağımlılık yönü: `core` ← `platform` ← `renderer` ← üst katmanlar; döngüsel bağımlılık yasak.
+- **Modül kuralları:** her modül kendi CMake hedefidir (`ge_<modül>`, alias `ge::<modül>`); yeni hedefte `ge_set_warnings(<hedef>)` çağır. Bağımlılık yönü: `core` ← `input` ← `platform` ← `renderer` ← üst katmanlar; döngüsel bağımlılık yasak.
 - **C++ pratikleri:** RAII, `std::unique_ptr` (ham `new/delete` yok), `[[nodiscard]]`, `const` doğruluğu, istisnalar yalnızca başlatma hatalarında; sıcak yollarda istisna ve RTTI yok.
 - **Format:** `.clang-format` (repo kökünde) kullanılır; commit öncesi formatla. Uyarılar ciddiye alınır, CI `-Werror` ile derler.
 - Her public fonksiyon / sınıf için kısa dokümantasyon yorumu yaz.
@@ -102,7 +102,8 @@ Game-Engine-/
 │   ├── DECISIONS.md
 │   └── architecture/
 ├── engine/
-│   ├── core/               (var: Types, Log, Time, Math: Vec/Quat/Mat4)
+│   ├── core/               (var: Types, Log, Assert, Time, Hash, Math: Vec/Quat/Mat4, Memory, Event)
+│   ├── input/              (var: Input; GLFW'den bağımsız)
 │   ├── platform/           (var: Window / GLFW)
 │   ├── renderer/           (sırada: Vulkan)
 │   ├── ecs/                (planlı)

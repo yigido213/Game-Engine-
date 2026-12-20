@@ -1,5 +1,7 @@
 add_library(ge_core STATIC
+    src/Assert.cpp
     src/Log.cpp
+    src/Memory.cpp
     src/Time.cpp)
 add_library(ge::core ALIAS ge_core)
 

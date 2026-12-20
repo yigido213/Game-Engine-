@@ -5,6 +5,6 @@
 namespace ge {
 
 /// Motor surumu (SemVer). Anlamli bir degisiklikte elle arttirin.
-inline constexpr std::string_view kEngineVersion = "0.1.1";
+inline constexpr std::string_view kEngineVersion = "0.2.0";
 
 } // namespace ge

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ge/core/Types.h"
+#include "ge/input/Input.h"
 
 #include <memory>
 #include <string>
@@ -25,7 +26,14 @@ public:
     Window& operator=(const Window&) = delete;
 
     [[nodiscard]] bool shouldClose() const;
-    void               pollEvents();
+    /// Kare basi: input durumunu sifirlar, sonra isletim sistemi olaylarini isler ve `input()`i besler.
+    void pollEvents();
+
+    /// Bu pencerenin klavye/fare durumu.
+    [[nodiscard]] const Input& input() const;
+
+    /// Pencerenin kapanmasini ister (shouldClose() true olur).
+    void requestClose();
 
     [[nodiscard]] u32 width() const;
     [[nodiscard]] u32 height() const;
@@ -33,8 +41,10 @@ public:
     /// Platforma ozgu ham handle (GLFWwindow*). Sadece renderer/platform kodu kullanmali.
     [[nodiscard]] void* nativeHandle() const;
 
-private:
+    /// Uygulama detayi (GLFW callback'leri erisir); disaridan kullanmayin.
     struct Impl;
+
+private:
     std::unique_ptr<Impl> m_impl;
 };
 

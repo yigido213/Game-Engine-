@@ -1,4 +1,5 @@
 add_subdirectory(core)
+add_subdirectory(input)
 if(GE_BUILD_PLATFORM)
     add_subdirectory(platform)
 endif()

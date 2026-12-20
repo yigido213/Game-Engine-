@@ -18,10 +18,22 @@ int main() {
 
         while (!window.shouldClose()) {
             window.pollEvents();
+            const ge::Input& in = window.input();
+
+            if (in.keyPressed(ge::Key::Escape)) {
+                window.requestClose();
+            }
+            if (in.mousePressed(ge::MouseButton::Left)) {
+                const ge::Vec2 p = in.mousePosition();
+                ge::log::info("Sol tik: ({:.0f}, {:.0f})", static_cast<double>(p.x), static_cast<double>(p.y));
+            }
+            if (in.keyPressed(ge::Key::Space)) {
+                ge::log::info("Bosluk tusuna basildi");
+            }
 
             const ge::f64 dt = timer.tick();
 
-            // TODO: update + render buraya gelecek.
+            // TODO(A): update + render buraya gelecek.
 
             fpsAccum += dt;
             ++fpsFrames;

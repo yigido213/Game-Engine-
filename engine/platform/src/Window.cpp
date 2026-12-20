@@ -21,7 +21,32 @@ void glfwErrorCallback(int code, const char* description) {
 
 struct Window::Impl {
     GLFWwindow* handle = nullptr;
+    Input       input;
 };
+
+namespace {
+
+Window::Impl* implOf(GLFWwindow* w) { return static_cast<Window::Impl*>(glfwGetWindowUserPointer(w)); }
+
+void keyCallback(GLFWwindow* w, int key, int /*scancode*/, int action, int /*mods*/) {
+    if (key >= 0) {
+        implOf(w)->input.onKey(key, action != GLFW_RELEASE);
+    }
+}
+
+void mouseButtonCallback(GLFWwindow* w, int button, int action, int /*mods*/) {
+    implOf(w)->input.onMouseButton(button, action != GLFW_RELEASE);
+}
+
+void cursorCallback(GLFWwindow* w, double x, double y) {
+    implOf(w)->input.onCursor(static_cast<f32>(x), static_cast<f32>(y));
+}
+
+void scrollCallback(GLFWwindow* w, double /*xOffset*/, double yOffset) {
+    implOf(w)->input.onScroll(static_cast<f32>(yOffset));
+}
+
+} // namespace
 
 Window::Window(const WindowDesc& desc) : m_impl(std::make_unique<Impl>()) {
     if (g_windowCount.fetch_add(1) == 0) {
@@ -44,6 +69,11 @@ Window::Window(const WindowDesc& desc) : m_impl(std::make_unique<Impl>()) {
         }
         throw std::runtime_error("Pencere olusturulamadi (ekran / display yok mu?)");
     }
+    glfwSetWindowUserPointer(m_impl->handle, m_impl.get());
+    glfwSetKeyCallback(m_impl->handle, keyCallback);
+    glfwSetMouseButtonCallback(m_impl->handle, mouseButtonCallback);
+    glfwSetCursorPosCallback(m_impl->handle, cursorCallback);
+    glfwSetScrollCallback(m_impl->handle, scrollCallback);
     log::info("Pencere olusturuldu: {}x{}", desc.width, desc.height);
 }
 
@@ -58,7 +88,14 @@ Window::~Window() {
 
 bool Window::shouldClose() const { return glfwWindowShouldClose(m_impl->handle) == GLFW_TRUE; }
 
-void Window::pollEvents() { glfwPollEvents(); }
+void Window::pollEvents() {
+    m_impl->input.beginFrame();
+    glfwPollEvents();
+}
+
+const Input& Window::input() const { return m_impl->input; }
+
+void Window::requestClose() { glfwSetWindowShouldClose(m_impl->handle, GLFW_TRUE); }
 
 u32 Window::width() const {
     int w = 0, h = 0;

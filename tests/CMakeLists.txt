@@ -1,5 +1,5 @@
 # Basit, bagimliliksiz test calistiricisi. Ileride Catch2/doctest'e gecilebilir (DECISIONS.md'ye yazin).
-add_executable(ge_tests test_main.cpp test_core.cpp)
+add_executable(ge_tests test_main.cpp test_core.cpp test_math.cpp)
 target_link_libraries(ge_tests PRIVATE ge::core)
 ge_set_warnings(ge_tests)
 
